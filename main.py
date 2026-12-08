@@ -1,15 +1,25 @@
-"""The Office One-Liner: writes the entry line to /output/entry.txt."""
+"""Entry program for The Office One-Liner Open.
 
-import os
+Writes a single office one-liner to /output/entry.txt. The line is a
+three-beat scene: a skip-level promises a safe space, takes notes
+anyway, and the final word reveals whose name heads the page.
+"""
 
-LINE = "I polish my resignation letter daily — the only deadline I've never missed."
+from pathlib import Path
+
+ENTRY = (
+    "My skip-level said 'this is a safe space.' "
+    "Then he took notes. "
+    "My name was at the top, underlined."
+)
+
+OUTPUT_PATH = Path("/output/entry.txt")
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE)
+def write_entry() -> None:
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(ENTRY, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()

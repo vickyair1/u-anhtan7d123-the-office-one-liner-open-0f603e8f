@@ -1,3 +1,5 @@
+"""The Office One-Liner: writes the entry line to /output/entry.txt."""
+
 import os
 
 LINE = "I polish my resignation letter daily — the only deadline I've never missed."
